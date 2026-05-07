@@ -1,9 +1,11 @@
 
 import { Movie } from "../models/Moive";
 import { AudiencePulse } from "../models/AudiencePulse";
-import { Provider } from "../models/Provider";
+import { Provider, RefreshFrequency } from "../models/Provider";
 
 export class AudiencePulseProvider implements Provider {
+    name = "AudiencePulse";
+    refreshFrequency: RefreshFrequency = "biweekly";
     constructor(
         private readonly readFileSync: (path: string, encoding: string) => string
     ) { }

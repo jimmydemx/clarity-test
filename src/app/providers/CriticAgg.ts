@@ -1,9 +1,11 @@
-import { Provider } from "../models/Provider";
+import { Provider, RefreshFrequency } from "../models/Provider";
 import { Movie } from "../models/Moive";
 import { parseCSV } from "../utils/parseCSV";
 import { CriticAgg } from "../models/CriticAgg";
 
 export class CriticAggProvider implements Provider {
+    name = "CriticAgg";
+    refreshFrequency: RefreshFrequency = "weekly";
     constructor(private readonly csvParser: typeof parseCSV = parseCSV) { }
 
     async load(): Promise<Movie[]> {

@@ -1,8 +1,10 @@
 import { Movie } from "../models/Moive";
 import { BoxOfficeMetrics } from "../models/BoxOfficeMetrics";
-import { Provider } from "../models/Provider";
+import { Provider, RefreshFrequency } from "../models/Provider";
 import { parseCSV } from "../utils/parseCSV";
 export class BoxOfficeMetricsProvider implements Provider {
+    name = "BoxOfficeMetrics";
+    refreshFrequency: RefreshFrequency = "monthly";
     constructor(private readonly csvParser: typeof parseCSV = parseCSV) { }
 
     async load(): Promise<Movie[]> {
