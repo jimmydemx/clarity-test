@@ -2,10 +2,12 @@ import { Movie } from "../models/Moive";
 import { Provider } from "../models/Provider";
 import { parseCSV } from "../utils/parseCSV";
 export class BoxOfficeMetricsProvider implements Provider {
+    constructor(private readonly csvParser: typeof parseCSV = parseCSV) { }
+
     async load(): Promise<Movie[]> {
-        const domestic = await parseCSV("provider3_domestic.csv");
-        const international = await parseCSV("provider3_international.csv");
-        const financials = await parseCSV("provider3_financials.csv");
+        const domestic = await this.csvParser("provider3_domestic.csv");
+        const international = await this.csvParser("provider3_international.csv");
+        const financials = await this.csvParser("provider3_financials.csv");
 
         const map = new Map<string, Movie>();
 
