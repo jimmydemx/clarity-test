@@ -8,7 +8,7 @@ describe('AudiencePulseProvider', () => {
     });
 
     it('loads and maps audience pulse rows into movies', async () => {
-        const readFileSync = vi.fn().mockReturnValue(JSON.stringify([
+        const jsonReader = vi.fn().mockResolvedValue([
             {
                 title: 'Alien',
                 year: '1979',
@@ -16,9 +16,9 @@ describe('AudiencePulseProvider', () => {
                 total_audience_ratings: 120000,
                 domestic_box_office_gross: 80931200
             }
-        ]));
+        ]);
 
-        const provider = new AudiencePulseProvider(readFileSync);
+        const provider = new AudiencePulseProvider(jsonReader);
 
         await expect(provider.load()).resolves.toEqual([
             {
@@ -30,6 +30,6 @@ describe('AudiencePulseProvider', () => {
             }
         ]);
 
-        expect(readFileSync).toHaveBeenCalledWith('provider2.json', 'utf-8');
+        expect(jsonReader).toHaveBeenCalledWith('provider2.json');
     });
 });
