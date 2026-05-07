@@ -1,11 +1,15 @@
 
 import { Movie } from "../models/Moive";
+import { AudiencePulse } from "../models/AudiencePulse";
 import { Provider } from "../models/Provider";
 
 export class AudiencePulseProvider implements Provider {
+    constructor(
+        private readonly readFileSync: (path: string, encoding: string) => string
+    ) { }
+
     async load(): Promise<Movie[]> {
-        let fs: any
-        const data = JSON.parse(fs.readFileSync("provider2.json", "utf-8"));
+        const data = JSON.parse(this.readFileSync("provider2.json", "utf-8")) as AudiencePulse[];
 
         return data.map((item: any) => ({
             title: item.title,
