@@ -2,7 +2,7 @@ import { Merger } from "../models/Merger";
 import { Movie } from "../models/Moive";
 import { Provider } from "../models/Provider";
 
-class Pipeline {
+export class Pipeline {
   constructor(
     private providers: Provider[],
     private merger: Merger
