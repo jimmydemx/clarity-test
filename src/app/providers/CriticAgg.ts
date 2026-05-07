@@ -4,8 +4,10 @@ import { parseCSV } from "../utils/parseCSV";
 import { CriticAgg } from "../models/CriticAgg";
 
 export class CriticAggProvider implements Provider {
+    constructor(private readonly csvParser: typeof parseCSV = parseCSV) { }
+
     async load(): Promise<Movie[]> {
-        const rows = await parseCSV("provider1.csv") as CriticAgg[];
+        const rows = await this.csvParser("provider1.csv") as CriticAgg[];
 
         return rows.map(row => ({
             title: row.movie_title,
