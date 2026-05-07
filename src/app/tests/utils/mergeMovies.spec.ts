@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { mergeMovies } from '../../utils/mergeMovies';
+import { DefaultMovieMerger } from '../../utils/mergeMovies';
 
 describe('mergeMovies', () => {
+
+    const merger = new DefaultMovieMerger()
     it('merges movie fragments that share the same title and year', () => {
-        expect(mergeMovies([
+
+
+        expect(merger.merge([[
             {
                 title: 'Alien',
                 year: 1979,
@@ -17,7 +21,7 @@ describe('mergeMovies', () => {
                 audienceScore: 94,
                 domesticBoxOffice: 80931200
             }
-        ])).toEqual([
+        ]])).toEqual([
             {
                 title: 'Alien',
                 year: 1979,
@@ -30,7 +34,7 @@ describe('mergeMovies', () => {
     });
 
     it('keeps movies with different keys as separate records', () => {
-        expect(mergeMovies([
+        expect(merger.merge([[
             {
                 title: 'Alien',
                 year: 1979,
@@ -46,7 +50,7 @@ describe('mergeMovies', () => {
                 year: 2003,
                 audienceScore: 12
             }
-        ])).toEqual([
+        ]])).toEqual([
             {
                 title: 'Alien',
                 year: 1979,
