@@ -7,7 +7,7 @@ export class CriticAggProvider implements Provider {
     constructor(private readonly csvParser: typeof parseCSV = parseCSV) { }
 
     async load(): Promise<Movie[]> {
-        const rows = await this.csvParser("provider1.csv") as CriticAgg[];
+        const rows = await this.csvParser<CriticAgg>("provider1.csv");
 
         return rows.map(row => ({
             title: row.movie_title,

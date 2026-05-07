@@ -1,5 +1,3 @@
-import { Movie } from "../models/Moive";
-
-export async function parseCSV(csv: string): Promise<any[]> {
+export async function parseCSV<T>(csv: string): Promise<T[]> {
     return Promise.resolve([]);
 }
